@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>急救車盤點</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.0.0/dist/signature_pad.umd.min.js"></script>
+<div class="container" id="report">
+  <div class="header">
+    <h1>急救車藥品盤點表 (ICU1)</h1>
+    <p>日期：<span id="currentDate"></span></p>
+  </div>
+
+  <section>
+    <h3>一、急救車藥品 </h3>
+    <table id="erCarTable">
+      <thead>
+        <tr>
+          <th>項次</th>
+          <th>藥名</th>
+          <th>數量</th>
+          <th>1車效期</th>
+          <th>2車效期</th>
+        </tr>
+      </thead>
+      <tbody id="erCarList"></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h3>二、常備藥品(高警訊藥品)</h3>
+    <table id="highAlertTable">
+      <thead>
+        <tr>
+          <th>項次</th>
+          <th>藥名</th>
+          <th>數量</th>
+          <th>1箱效期</th>
+          <th>2箱效期</th>
+        </tr>
+      </thead>
+      <tbody id="highAlertList"></tbody>
+    </table>
+  </section>
+  
+   <h3>三、小急救箱 (2個)</h3>
+    <table id="emergencyBoxTable">
+      <thead>
+        <tr>
+          <th>項次</th>
+          <th>藥名</th>
+          <th>數量</th>
+          <th>1箱效期</th>
+          <th>2箱效期</th>
+        </tr>
+      </thead>
+      <tbody id="emergencyBoxList"></tbody>
+    </table>
+  </section>
+
+  <section class="check-section">
+    <h3>三、環境與氣體查檢</h3>
+    <div class="check-item">高警訊藥品明確標示區隔存放： <input type="checkbox">是 <input type="checkbox">否<input type="checkbox">不適用</div>
+     <div class="check-item">常備藥品均標示有效日期： <input type="checkbox">是 <input type="checkbox">否<input type="checkbox">不適用</div>
+     <div class="check-item">常備藥品開瓶後標示開瓶日及使用期限： <input type="checkbox">是 <input type="checkbox">否<input type="checkbox">不適用</div>
+     <div class="check-item">冰箱藥品明確標示區隔存放： <input type="checkbox">是 <input type="checkbox">否<input type="checkbox">不適用</div>
+    <div class="check-item">藥品儲存環境溫溼度符合規定並有紀錄： <input type="checkbox">是 <input type="checkbox">否<input type="checkbox">不適用</div>
+    <div class="check-item">酒精類藥品單一儲存場所儲存量低於10公升： <input type="checkbox">是 <input type="checkbox">否<input type="checkbox">不適用</div>
+    <div class="check-item">【氧氣瓶】： 實瓶 <input type="number" style="width:40px"> 空瓶 <input type="number" style="width:40px"></div>
+    <div class="check-item">鋼瓶遠離油脂及其他易燃品： <input type="checkbox">是 <input type="checkbox">否<input type="checkbox">不適用</div>
+    <div class="check-item">儲存區保持通風： <input type="checkbox">是 <input type="checkbox">否<input type="checkbox">不適用</div>
+    <div class="check-item">儲存區保持地面不積水： <input type="checkbox">是 <input type="checkbox">否<input type="checkbox">不適用</div>
+    <div class="check-item">氣體儲存應防止傾倒： <input type="checkbox">是 <input type="checkbox">否<input type="checkbox">不適用</div>
+    <div class="check-item">不同氣體分區存放並排放整齊： <input type="checkbox">是 <input type="checkbox">否<input type="checkbox">不適用</div>
+    <div class="check-item">空/實瓶分區存放並標示清楚： <input type="checkbox">是 <input type="checkbox">否<input type="checkbox">不適用</div>
+    <div class="check-item">有效保存期限內(鋼瓶&氣體)： <input type="checkbox">是 <input type="checkbox">否<input type="checkbox">不適用</div>
+    <div class="check-item">【清 點 總 結】： <input type="checkbox">良好 <input type="checkbox">普通<input type="checkbox">尚需改進</div>
+  </section>
+<section id="expiryAlertSection" class="expiry-alert">
+  <h3>四、即期藥品預警 (自動生成)</h3>
+  <div id="expiryTablesContainer">
+    <p style="color: green;">目前無即期藥品。</p>
+  </div>
+</section>
+  <div class="signature-section">
+    <div class="sig-box">
+      <p>藥師簽名</p>
+      <canvas id="pharmacist-sig"></canvas>
+    </div>
+    <div class="sig-box">
+      <p>單位負責人簽名</p>
+      <canvas id="manager-sig"></canvas>
+    </div>
+  </div>
+
+  <div class="no-print">
+    <button class="save-btn" onclick="saveAndPrint()">儲存並列印報表 (PDF)</button>
+    <button class="clear-btn" onclick="localStorage.clear(); location.reload();">清除緩存重新開始</button>
+  </div>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
